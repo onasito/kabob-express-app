@@ -9,7 +9,7 @@ interface CartContextValue {
   subTotal: number;
   addItem(item: MenuItem): void;
   removeItem(menuItemId: number): void;
-  updateQuantity(menuItemId: number, amount: number): void;
+  updateQuantity(menuItemId: number, change: number): void;
   clearCart(): void;
 }
 
@@ -41,24 +41,30 @@ export function CartProvider({ children }: CartProviderProps) {
 
       if (existing) {
         return prev.map((cartItem) =>
-          cartItem.item.id === item.id
-            ? { ...cartItem, quantity: cartItem.quantity + 1 }
-            : cartItem
+          cartItem.item.id === item.id ? { ...cartItem, quantity: cartItem.quantity + 1 } : cartItem,
         );
       }
 
       return [...prev, { item, quantity: 1 }];
-
     });
   }
 
   function removeItem(menuItemId: number) {
-
+    setItems((prev) => prev.filter((cartItem) => cartItem.item.id !== menuItemId));
   }
 
-  function updateQuantity(menuItemId: number, amount: number) {}
+  function updateQuantity(menuItemId: number, change: number) {
+    setItems((prev) =>
+      prev.map((cartItem) =>
+        cartItem.item.id === menuItemId ? { ...cartItem, quantity: cartItem.quantity + change } : cartItem,
+      )
+      .filter((cartItem) => cartItem.quantity > 0)
+    );
+  }
 
-  function clearCart() {}
+  function clearCart() {
+    setItems([]);
+  }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
