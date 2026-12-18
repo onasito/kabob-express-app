@@ -1,5 +1,64 @@
-import { type MenuItem } from "../types";
+import { createContext } from "react";
+import { type ReactNode } from "react";
+import { type CartItem, type MenuItem } from "../types";
+import { useState } from "react";
 
-function CartContext() {}
+interface CartContextValue {
+  items: CartItem[];
+  totalItems: number;
+  subTotal: number;
+  addItem(item: MenuItem): void;
+  removeItem(menuItemId: number): void;
+  updateQuantity(menuItemId: number, amount: number): void;
+  clearCart(): void;
+}
 
-export default CartContext;
+interface CartProviderProps {
+  children: ReactNode;
+}
+
+const CartContext = createContext<CartContextValue | null>(null);
+
+export function CartProvider({ children }: CartProviderProps) {
+  const [items, setItems] = useState<CartItem[]>([]);
+  const totalItems = items.reduce((sum, cartItem) => sum + cartItem.quantity, 0);
+  const subTotal = items.reduce((sum, cartItem) => sum + parseFloat(cartItem.item.price) * cartItem.quantity, 0);
+
+  const value: CartContextValue = {
+    items,
+    totalItems,
+    subTotal,
+    addItem,
+    removeItem,
+    updateQuantity,
+    clearCart,
+  };
+
+  function addItem(item: MenuItem) {
+    // Uses the latest state in case another item state gets updated before function finishes
+    setItems((prev) => {
+      const existing = prev.find((cartItem) => cartItem.item.id === item.id);
+
+      if (existing) {
+        return prev.map((cartItem) =>
+          cartItem.item.id === item.id
+            ? { ...cartItem, quantity: cartItem.quantity + 1 }
+            : cartItem
+        );
+      }
+
+      return [...prev, { item, quantity: 1 }];
+
+    });
+  }
+
+  function removeItem(menuItemId: number) {
+
+  }
+
+  function updateQuantity(menuItemId: number, amount: number) {}
+
+  function clearCart() {}
+
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+}

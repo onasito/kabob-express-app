@@ -21,7 +21,7 @@ export interface MenuItem {
   updatedAt: string;
 }
 
-export interface cartItem {
-  CartItem: MenuItem;
+export interface CartItem {
+  item: MenuItem;
   quantity: number;
 }
