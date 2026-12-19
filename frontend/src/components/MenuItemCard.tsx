@@ -1,10 +1,13 @@
 import type { MenuItem } from "../types";
 import { PlusIcon } from "@radix-ui/react-icons";
 import "./MenuItemCard.css";
+import { useCart } from "../context/CartContext";
 
 type MenuItemCardProps = {
   item: MenuItem;
 };
+
+const { addItem } = useCart();
 
 function MenuItemCard({ item }: MenuItemCardProps) {
   return (
@@ -19,7 +22,12 @@ function MenuItemCard({ item }: MenuItemCardProps) {
         <h3 className="item-name">{item.name}</h3>
         <p>{item.description}</p>
         <div className="card-footer">
-          <button type="button" className="add-to-cart" aria-label={`Add ${item.name} to cart`}>
+          <button
+            type="button"
+            className="add-to-cart"
+            onClick={() => addItem(item)}
+            aria-label={`Add ${item.name} to cart`}
+          >
             <PlusIcon width={20} height={20} />
           </button>
         </div>

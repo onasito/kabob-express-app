@@ -1,7 +1,5 @@
-import { createContext } from "react";
-import { type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { type CartItem, type MenuItem } from "../types";
-import { useState } from "react";
 
 interface CartContextValue {
   items: CartItem[];
@@ -67,4 +65,10 @@ export function CartProvider({ children }: CartProviderProps) {
   }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+}
+
+export function useCart() {
+  const ctx = useContext(CartContext);
+  if (!ctx) throw new Error("useCart must be used inside a CartProvider");
+  return ctx;
 }
