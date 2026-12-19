@@ -7,9 +7,8 @@ type MenuItemCardProps = {
   item: MenuItem;
 };
 
-const { addItem } = useCart();
-
 function MenuItemCard({ item }: MenuItemCardProps) {
+  const { addItem } = useCart();
   return (
     <article className="card">
       <div className="image-wrapper">

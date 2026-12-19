@@ -2,8 +2,10 @@ import { Link } from "react-router-dom";
 import { FaShoppingBasket, FaUserCircle } from "react-icons/fa";
 import { AvatarIcon } from "@radix-ui/react-icons";
 import "./Header.css";
+import { useCart } from "../context/CartContext";
 
 function Header() {
+  const { totalItems } = useCart();
   return (
     <header className="header">
       <div className="header-content">
@@ -19,8 +21,9 @@ function Header() {
           <Link to={"/home"}>Contact</Link>
         </nav>
         <nav className="icon-links">
-          <Link to={"/cart"}>
+          <Link to={"/cart"} className="cart-link" aria-label={`Cart, ${totalItems} items`}>
             <FaShoppingBasket className="basket-icon" />
+            {totalItems > 0 && <span className="cart-badge">{totalItems}</span>}
           </Link>
           <Link to={"/cart"} className="profile-icon">
             <AvatarIcon className="avatar-icon" />
