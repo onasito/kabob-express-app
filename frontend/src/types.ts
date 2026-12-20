@@ -20,3 +20,8 @@ export interface MenuItem {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface CartItem {
+  item: MenuItem;
+  quantity: number;
+}
