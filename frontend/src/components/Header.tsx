@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FaShoppingBasket, FaUserCircle } from "react-icons/fa";
+import { FaShoppingBasket } from "react-icons/fa";
 import { AvatarIcon } from "@radix-ui/react-icons";
 import "./Header.css";
 import { useCart } from "../context/CartContext";
