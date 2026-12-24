@@ -3,7 +3,7 @@
   padding: 0 1rem;
   top: 0;
   z-index: 100;
-  background-color: rgba(31, 31, 31, 0.8);  /* slightly see-through */
+  background-color: rgba(31, 31, 31, 0.8); /* slightly see-through */
   backdrop-filter: blur(8px);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
@@ -51,8 +51,8 @@
 }
 
 .cart-link {
-  position: relative;   /* badge is positioned against this */
-  margin-right: 20px;   /* moved here from .basket-icon */
+  position: relative; /* badge is positioned against this */
+  margin-right: 20px; /* moved here from .basket-icon */
   display: inline-flex;
 }
 
@@ -80,4 +80,15 @@
 .avatar-icon {
   height: 20px;
   width: 20px;
+}
+
+.hours-banner {
+  margin: 0 -1rem; /* cancels the header's side padding so it spans full width */
+  padding: 8px 1rem 8px 5%;
+  background-color: rgb(255, 166, 0);
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-align: left;
+  text-transform: uppercase;
 }
