@@ -1,0 +1,43 @@
+.tagline {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: red;
+}
+
+/* Dots appear one by one, hold, then fade out one by one, on a loop */
+.tagline-dots span {
+  opacity: 0;
+  animation: tagline-dot-blink 2.4s ease-in-out infinite;
+}
+
+.tagline-dots span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.tagline-dots span:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes tagline-dot-blink {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  70% {
+    opacity: 1;
+  }
+  85%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* No animation for people who prefer less motion: just show the dots */
+@media (prefers-reduced-motion: reduce) {
+  .tagline-dots span {
+    opacity: 1;
+    animation: none;
+  }
+}
