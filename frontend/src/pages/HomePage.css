@@ -141,8 +141,90 @@
   transform: translateY(28px) scale(1.04);
 }
 
+/* ---------- About: full-width golden band, photo left, mission right ---------- */
+.home-about {
+  margin: 56px -40px 0; /* cancels .home-page's side padding so the color reaches both edges */
+  padding: 72px 40px 80px;
+  background-color: rgb(255, 166, 0);
+  color: #3b1d0f;
+  scroll-margin-top: 120px; /* when jumped to with #about, stop below the sticky header */
+}
+
+.about-inner {
+  max-width: 1112px; /* content lines up with the hero above */
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 3fr; /* the text is long, so it gets more room */
+  gap: 56px;
+  align-items: center;
+}
+
+/* White card so the photo's white background blends in */
+.about-photo {
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 20px;
+  background-color: #fff;
+  box-shadow: 0 8px 24px rgba(59, 29, 15, 0.25);
+}
+
+.about-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain; /* show the whole plate, no cropping */
+}
+
+.about-eyebrow {
+  margin: 0;
+  font-size: 0.95rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #7f1d1d; /* darker red so it's readable on the gold */
+}
+
+.about-title {
+  margin: 8px 0 12px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.about-lead {
+  margin: 0 0 20px;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #7f1d1d;
+}
+
+.about-text p:not(.about-eyebrow, .about-lead) {
+  max-width: 62ch;
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
 /* Tablets and phones: photos go under the intro */
 @media (max-width: 900px) {
+  .home-about {
+    margin: 40px -20px 0;
+    padding: 48px 20px 56px;
+  }
+
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-photo {
+    max-width: 300px;
+    justify-self: center;
+  }
+
   .home-page {
     padding: 0 20px;
   }

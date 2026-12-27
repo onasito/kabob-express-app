@@ -38,6 +38,44 @@ function HomePage() {
           ))}
         </div>
       </section>
+
+      <section className="home-about" id="about" aria-labelledby="about-title">
+        <div className="about-inner">
+          <div className="about-photo">
+            <img
+              src="/menuImages/afghan-style-kabob.webp"
+              alt="Platter of beef, chicken, and kofta kabobs with naan and a fresh salad"
+              loading="lazy"
+            />
+          </div>
+
+          <div className="about-text">
+            <p className="about-eyebrow">About us</p>
+            <h2 id="about-title" className="about-title">
+              Our Mission
+            </h2>
+            <p className="about-lead">Welcome to Kabob Express – Where Flavor Takes Flight!</p>
+            <p>
+              Located just minutes from the Las Vegas Strip and Harry Reid Airport, Kabob Express is your go-to
+              destination for delicious, authentic Halal Afghan cuisine—made fresh, fast, and with love.
+            </p>
+            <p>
+              At Kabob Express, we believe that great food starts with exceptional quality and uncompromising
+              freshness. That’s why we use only the finest ingredients, time-honored family recipes, and traditional
+              cooking methods to bring you an unforgettable, mouth-watering experience—every single time.
+            </p>
+            <p>
+              Our diverse menu is packed with flavorful favorites like beef tika, chicken tandoori, chicken breast,
+              kofta, lamb, sultani, fish, borani badenjan, gyros, beef and chicken shawarma, falafels, wraps, hummus,
+              and more. Don’t forget to treat yourself to our homemade desserts, like the rich and flaky baklava!
+            </p>
+            <p>
+              Whether you’re grabbing a quick bite or sitting down to savor every flavor, Kabob Express welcomes you
+              with open arms and fresh food made fast.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
