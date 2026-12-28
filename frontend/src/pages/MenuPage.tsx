@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { type MenuCategory } from "../types";
 import menuService from "../services/menu";
 import MenuItemCard from "../components/MenuItemCard";
+import Tagline from "../components/Tagline";
 import "./MenuPage.css";
 
 function MenuPage() {
@@ -52,15 +53,7 @@ function MenuPage() {
     <main className="page-container">
       <header className="menu-hero">
         <div className="title-wrapper">
-          <p className="eyebrow">
-            Real food{" "}
-            <span className="dots" aria-hidden="true">
-              <span>.</span>
-              <span>.</span>
-              <span>.</span>
-            </span>{" "}
-            real fast
-          </p>
+          <Tagline />
           <h1>Our Menu</h1>
         </div>
         <img className="hero-kabob" src="/kebab.png" alt="" />

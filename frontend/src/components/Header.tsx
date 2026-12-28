@@ -30,6 +30,9 @@ function Header() {
           </Link>
         </nav>
       </div>
+      <p className="hours-banner">
+        Open daily from <time dateTime="11:00">11am</time> – <time dateTime="21:00">9pm</time>
+      </p>
     </header>
   );
 }
