@@ -1,94 +1,220 @@
 .header {
   position: sticky;
-  padding: 0 1rem;
   top: 0;
   z-index: 100;
   background-color: rgba(0, 0, 0, 0.685); /* slightly see-through */
   backdrop-filter: blur(8px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* crisp edge instead of a shadow */
 }
 
-.header-content {
-  display: flex;
-  align-items: center;
-}
-
-.logo-container {
-  justify-content: left;
-  flex: 50%;
-}
-
-.kabob-pic {
-  height: 80%;
-  width: 165px;
-}
-
-.nav {
-  display: flex;
-  justify-content: right;
-  flex: 40%;
-}
-
-.nav a {
-  margin-right: 20px;
-}
-
-.nav a:hover {
-  text-decoration: underline;
-  transition: 0.4ms;
-  color: red;
-}
-
-.icon-links {
-  display: flex;
-  justify-content: right;
-  flex: 10%;
-}
-
-.icon-links a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.cart-link {
-  position: relative; /* badge is positioned against this */
-  margin-right: 20px; /* moved here from .basket-icon */
-  display: inline-flex;
-}
-
-.basket-icon {
-  color: whitesmoke;
-  height: 20px;
-  width: 20px;
-}
-
-.cart-badge {
-  position: absolute;
-  top: -6px;
-  right: -8px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: 999px;
-  background: #e63946;
-  color: white;
-  font-size: 11px;
-  line-height: 16px;
-  text-align: center;
-}
-
-.avatar-icon {
-  height: 20px;
-  width: 20px;
-}
-
+/* ---------- Hours: thin strip at the very top ---------- */
 .hours-banner {
-  margin: 0 -1rem; /* cancels the header's side padding so it spans full width */
-  padding: 8px 1rem 8px 5%;
+  margin: 0;
+  padding: 6px 1rem 6px 5%;
   background-color: rgb(255, 166, 0);
   color: #fff;
-  font-size: 0.85rem;
-  letter-spacing: 1px;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
   text-align: left;
   text-transform: uppercase;
+}
+
+/* Three columns: left | logo | right.
+   The two outer columns are always equal width, so the logo stays exactly centered
+   even though the left and right sides hold different amounts of text. */
+.header-grid {
+  max-width: 1112px; /* same width as the page content */
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  transition: padding 0.25s ease;
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.header-left {
+  justify-self: start;
+}
+
+.header-right {
+  justify-self: end;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* ---------- Links ---------- */
+.header-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: whitesmoke;
+  transition: color 0.2s ease;
+}
+
+/* Thin red line that grows in from the center on hover */
+.header-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: #b91c1c;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+.header-link:hover {
+  color: #fff;
+}
+
+.header-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* The page you're on keeps its red line (NavLink adds the "active" class) */
+.header-link.active::after {
+  transform: scaleX(1);
+}
+
+.header-link:focus-visible,
+.menu-toggle:focus-visible,
+.mobile-link:focus-visible {
+  outline: 2px solid whitesmoke;
+  outline-offset: 4px;
+}
+
+/* Cart count, e.g. CART (2) */
+.header-cart-count {
+  margin-left: -2px; /* the link's gap is a bit wide for "(2)" */
+  color: #e63946; /* the number in red so it stands out */
+}
+
+/* ---------- Logo ---------- */
+.header-logo {
+  display: block;
+}
+
+.header-logo img {
+  display: block;
+  height: 52px;
+  width: auto; /* keeps the logo's shape */
+  transition: height 0.25s ease;
+}
+
+/* ---------- Smaller header after scrolling ---------- */
+.header-scrolled .header-grid {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.header-scrolled .header-logo img {
+  height: 40px;
+}
+
+/* ---------- Phone menu ---------- */
+.menu-toggle {
+  display: none; /* only shown on phones, below */
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -8px; /* lines the icon up with the page edge */
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: whitesmoke;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.mobile-menu {
+  display: none; /* only shown on phones, below */
+  flex-direction: column;
+  padding: 8px 20px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobile-link {
+  padding: 14px 0; /* big enough to tap easily */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: whitesmoke;
+}
+
+.mobile-link:last-child {
+  border-bottom: none;
+}
+
+.mobile-link.active {
+  color: #e63946;
+}
+
+@media (max-width: 640px) {
+  .header-grid {
+    padding: 8px 16px;
+    gap: 12px;
+  }
+
+  /* Hide the desktop links; the menu button and dropdown take over */
+  .header-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .mobile-menu {
+    display: flex;
+  }
+
+  .header-link {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+
+  .header-logo img {
+    height: 38px;
+  }
+
+  .header-scrolled .header-logo img {
+    height: 32px;
+  }
+
+  .hours-banner {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-grid,
+  .header-logo img,
+  .header-link,
+  .header-link::after {
+    transition: none;
+  }
 }
