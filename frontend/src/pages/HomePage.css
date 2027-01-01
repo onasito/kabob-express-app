@@ -22,11 +22,18 @@
 
 .hero-title {
   margin: 8px 0 16px;
-  font-size: clamp(2.5rem, 5vw, 4rem); /* scales with screen size */
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem); /* scales with screen size */
   line-height: 1.05;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: whitesmoke;
+  text-wrap: balance; /* evens out line lengths instead of leaving one short word alone */
+}
+
+/* "Made Fresh" on its own line, in the banner's orange */
+.hero-title-accent {
+  display: block;
+  color: rgb(255, 166, 0);
 }
 
 /* Short wavy line under the title, the same squiggle as the menu dividers */
@@ -92,53 +99,66 @@
   opacity: 0.6;
 }
 
-/* ---------- Right: photos ---------- */
-.hero-gallery {
-  position: relative; /* the red frame below is placed against this */
-  isolation: isolate; /* keeps the frame's z-index: -1 behind the photos, not behind the page */
+/* ---------- Right: photo collage ---------- */
+.hero-collage {
+  position: relative; /* the photos are placed inside this box */
   width: 100%;
-  max-width: 440px; /* keeps the photos from getting too big on wide screens */
+  max-width: 480px;
+  aspect-ratio: 1 / 1; /* reserves the space, since the photos are positioned freely inside */
   justify-self: end; /* line up with the right edge of the page */
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  padding-bottom: 28px; /* room for the lowered right column */
 }
 
-/* Thin red frame peeking out behind the photos */
-.hero-gallery::before {
-  content: "";
+/* Each photo looks like a print: light border, soft shadow, slight tilt */
+.collage-photo {
+  --tilt: 0deg;
   position: absolute;
-  inset: 20px -16px 0 16px; /* top, right, bottom, left */
-  border: 2px solid #b91c1c;
-  border-radius: 14px;
-  z-index: -1;
-}
-
-.gallery-image {
   display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2; /* every photo gets the same shape, even though the files differ */
-  object-fit: cover; /* fill that shape by cropping, never stretching */
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  object-fit: cover; /* fill the shape by cropping, never stretching */
+  padding: 6px;
+  border-radius: 12px;
+  background-color: #fffaf3; /* the "print" border, same cream as the menu cards */
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  transform: rotate(var(--tilt));
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-/* Lower the right column a little for a staggered look */
-.gallery-image:nth-child(even) {
-  transform: translateY(28px);
+/* Large: top left, behind the others */
+.collage-large {
+  --tilt: -3deg;
+  top: 0;
+  left: 0;
+  width: 70%;
+  aspect-ratio: 4 / 3;
+  z-index: 1;
 }
 
-.gallery-image:hover {
-  transform: scale(1.04);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+/* Medium: right side, tall */
+.collage-medium {
+  --tilt: 4deg;
+  top: 22%;
+  right: 0;
+  width: 44%;
+  aspect-ratio: 3 / 4;
+  z-index: 2;
 }
 
-.gallery-image:nth-child(even):hover {
-  transform: translateY(28px) scale(1.04);
+/* Small: bottom left, on top */
+.collage-small {
+  --tilt: -1.5deg;
+  bottom: 2%;
+  left: 14%;
+  width: 42%;
+  aspect-ratio: 1 / 1;
+  z-index: 3;
+}
+
+/* Hovered photo straightens, lifts, and comes to the front */
+.collage-photo:hover {
+  z-index: 4;
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
 
 /* ---------- About: full-width golden band, photo left, mission right ---------- */
@@ -159,20 +179,17 @@
   align-items: center;
 }
 
-/* White card so the photo's white background blends in */
+/* The plate sits right on the orange: the photo has a transparent background */
 .about-photo {
   max-width: 420px;
-  padding: 24px;
-  border-radius: 20px;
-  background-color: #fff;
-  box-shadow: 0 8px 24px rgba(59, 29, 15, 0.25);
 }
 
 .about-photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: contain; /* show the whole plate, no cropping */
+  height: auto;
+  /* drop-shadow follows the plate's shape, unlike box-shadow, which would draw a rectangle */
+  filter: drop-shadow(0 16px 24px rgba(59, 29, 15, 0.35));
 }
 
 .about-eyebrow {
@@ -208,6 +225,43 @@
   margin-bottom: 0;
 }
 
+/* Three key facts in a row, split by thin lines */
+.about-facts {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 16px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 24px;
+  border-left: 1px solid rgba(59, 29, 15, 0.25);
+}
+
+.about-facts li:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.fact-value {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #7f1d1d;
+}
+
+.fact-label {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
 /* Tablets and phones: photos go under the intro */
 @media (max-width: 900px) {
   .home-about {
@@ -239,13 +293,9 @@
     padding-left: 20px;
   }
 
-  .hero-gallery {
-    max-width: none;
-    justify-self: stretch;
-  }
-
-  .hero-gallery::before {
-    inset: 20px -8px 0 8px;
+  .hero-collage {
+    max-width: 420px;
+    justify-self: center;
   }
 }
 
@@ -253,17 +303,15 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-button,
   .hero-button span,
-  .gallery-image {
+  .collage-photo {
     transition: none;
   }
 
-  .hero-button:hover span,
-  .gallery-image:hover {
+  .hero-button:hover span {
     transform: none;
   }
 
-  .gallery-image:nth-child(even),
-  .gallery-image:nth-child(even):hover {
-    transform: translateY(28px);
+  .collage-photo:hover {
+    transform: rotate(var(--tilt));
   }
 }
