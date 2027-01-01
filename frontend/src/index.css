@@ -9,6 +9,20 @@ body {
   background-color: rgba(0, 0, 0, 0.685);
 }
 
+/* Stack the header, page, and footer in a column at least as tall as the window,
+   so the footer sits at the bottom even on short pages like an empty cart */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The page area takes up whatever height is left, pushing the footer down.
+   Pages inside it lay out normally (a plain block), so "margin: 0 auto" centering still works. */
+.app-content {
+  flex: 1 0 auto;
+}
+
 a {
   text-decoration: none;
   color: inherit;

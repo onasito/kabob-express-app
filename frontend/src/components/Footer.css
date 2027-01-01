@@ -1,0 +1,158 @@
+.site-footer {
+  background-color: rgba(0, 0, 0, 0.685); /* same as the header */
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: whitesmoke;
+}
+
+/* Brand column is wider; the others share the rest */
+.footer-grid {
+  max-width: 1112px; /* same width as the page content */
+  margin: 0 auto;
+  padding: 56px 20px 40px;
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 40px;
+}
+
+/* ---------- Brand ---------- */
+.footer-logo {
+  display: block;
+  height: 48px;
+  width: auto;
+}
+
+.footer-blurb {
+  max-width: 32ch;
+  margin: 16px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.7;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Round outlined icon buttons */
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  font-size: 1.05rem;
+  color: whitesmoke;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.social-link:hover {
+  border-color: #b91c1c;
+  background-color: #b91c1c;
+}
+
+/* ---------- Columns ---------- */
+.footer-heading {
+  margin: 0 0 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgb(255, 166, 0); /* the site's orange */
+}
+
+.footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-link {
+  color: whitesmoke;
+  opacity: 0.8;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.footer-link:hover {
+  color: #e63946;
+  opacity: 1;
+}
+
+/* An icon next to a line of text (hours, address, phone) */
+.footer-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+
+.footer-detail svg {
+  flex-shrink: 0;
+  margin-top: 0.3em; /* lines the icon up with the first line of text */
+  opacity: 0.7;
+}
+
+.footer-directions {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+
+.social-link:focus-visible,
+.footer-link:focus-visible,
+.site-footer a:focus-visible {
+  outline: 2px solid whitesmoke;
+  outline-offset: 3px;
+}
+
+/* ---------- Bottom bar ---------- */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-bottom p {
+  max-width: 1112px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  opacity: 0.5;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1; /* brand takes a full row on top */
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-link,
+  .footer-link {
+    transition: none;
+  }
+}
